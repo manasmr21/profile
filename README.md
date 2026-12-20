@@ -43,6 +43,21 @@ npm start
 
 Open [localhost:3000](http://localhost:3000) to preview the production build. Rebuild after changing the source code or public environment variables.
 
+## Deploy to Cloudflare Workers
+
+The profile can run entirely as static files. In Cloudflare Workers Builds, use the following settings for the existing `profile` Worker.
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Root directory | `frontend` |
+| Build command | Leave empty |
+| Deploy command | `npx wrangler deploy` |
+
+[Wrangler](frontend/wrangler.jsonc) runs `npm run build:cloudflare` and uploads `frontend/out`. This path skips the OpenNext server. Set optional EmailJS variables in the build environment before deploying.
+
+From `frontend`, run `npx wrangler deploy --dry-run` to check the package without publishing. Run `npm run build` again before using `npm start` for a local Next.js server.
+
 ## Customize the profile
 
 - Edit [app/profile.ts](app/profile.ts) to change profile details, tabs, links, and contact information.
