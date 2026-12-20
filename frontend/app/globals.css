@@ -9,7 +9,7 @@
   color-scheme: light;
   --paper: light-dark(#fff, #000);
   --line: light-dark(#171717, #c4c4c4);
-  --shadow-ink: light-dark(#000, #fff);
+  --ink: light-dark(#000, #fff);
   --light-visibility: visible;
   --dark-visibility: hidden;
   --switch-offset: 0px;
@@ -43,6 +43,11 @@ body {
   background-color: var(--paper);
   color: light-dark(#101010, #fafafa);
   transition: background-color 200ms, color 200ms;
+}
+
+::selection {
+  background-color: var(--ink);
+  color: var(--paper);
 }
 
 .profile-card {
@@ -386,7 +391,7 @@ html:has(.recruit-modal[open]) {
   padding: 2px 4px;
   line-height: 1.2;
   border: 1px solid var(--paper);
-  box-shadow: 2px 2px var(--shadow-ink);
+  box-shadow: 2px 2px var(--ink);
 }
 
 .avatar-speech[data-reaction="false"] {
